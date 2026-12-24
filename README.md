@@ -16,7 +16,7 @@
 
 1. [Executive Overview & Why ChurnGuard AI](#1-executive-overview--why-churnguard-ai)
 2. [Built for ANY Company & ANY Industry](#2-built-for-any-company--any-industry)
-3. [What We Built & How We Did It (Architecture)](#3-what-we-built--how-we-did-it-architecture)
+3. [What I Built & How I Did It (Architecture)](#3-what-i-built--how-i-did-it-architecture)
 4. [Deep Dive: The AI & Machine Learning Prospect](#4-deep-dive-the-ai--machine-learning-prospect)
 5. [Real-World Benchmark Results (IBM Telco Dataset)](#5-real-world-benchmark-results-ibm-telco-dataset)
 6. [Complete Section-by-Section Walkthrough with Screenshots](#6-complete-section-by-section-walkthrough-with-screenshots)
@@ -63,7 +63,7 @@ In this repository, the public **IBM Telco Customer Churn dataset (7,043 real cu
 
 ChurnGuard AI is **NOT a telecom-only dashboard**. It is architected from the ground up as a **plug-and-play churn intelligence platform for any subscription, retail, financial, or B2B business**.
 
-> **All a company needs to bring is its historical customer CSV.** Our AutoML engine automatically detects the schema, cleans the data, validates churn labels, trains the best model, saves it strictly under that company's isolated profile, and dynamically adapts the Prediction forms, What-If Simulator, Customer Profiles, Segmentation, Analytics, and AI Retention Advisor to match that industry.
+> **All a company needs to bring is its historical customer CSV.** My AutoML engine automatically detects the schema, cleans the data, validates churn labels, trains the best model, saves it strictly under that company's isolated profile, and dynamically adapts the Prediction forms, What-If Simulator, Customer Profiles, Segmentation, Analytics, and AI Retention Advisor to match that industry.
 
 | Supported Industry | Example Business Features (Auto-Detected) | Example Target Label | Tailored AI Retention Playbooks |
 |---|---|---|---|
@@ -79,9 +79,9 @@ Each company or product line gets its own **Profile Workspace** (`profiles` tabl
 
 ---
 
-## 3. What We Built & How We Did It (Architecture)
+## 3. What I Built & How I Did It (Architecture)
 
-We engineered ChurnGuard AI as a clean, maintainable, production-ready full-stack platform with zero unnecessary infrastructure bloat:
+I engineered ChurnGuard AI as a clean, maintainable, production-ready full-stack platform with zero unnecessary infrastructure bloat:
 
 ```mermaid
 flowchart LR
@@ -118,7 +118,7 @@ flowchart LR
 - **Generative AI**: OpenAI API structured JSON outputs (`response_format={"type": "json_object"}`) + deterministic industry-specific playbook fallback
 - **Deployment**: Dockerfiles, Nginx reverse proxy, `docker-compose.yml`, `.env.example`
 
-### How We Built It (Step-by-Step Engineering Decisions)
+### How I Built It (Step-by-Step Engineering Decisions)
 1. **Real Benchmark Grounding**: Ingested the public IBM Telco Customer Churn CSV (`7,043 rows × 21 cols`, `26.54% churn`), automatically handling the 11 blank `TotalCharges` rows via domain-aware imputation (`tenure × MonthlyCharges`) with zero manual intervention.
 2. **Leak-Free ML Pipelines**: Every preprocessing step (`SimpleImputer`, `StandardScaler`, `OneHotEncoder(handle_unknown="ignore")`) is encapsulated *inside* the `scikit-learn` `Pipeline` and fitted **strictly on the training fold** after a stratified `80/20` train/test split — completely preventing data leakage.
 3. **Multi-Industry Upgrade Without Rewriting**: Built a non-destructive SQLite migration introducing `profiles` and adding `profile_id` across all tables so the original IBM Telco Demo workspace stayed 100% intact while unlocking unlimited isolated industry profiles.
@@ -235,7 +235,7 @@ Because missing a churning customer is far costlier than calling a loyal one! Lo
 
 **What this section shows & does:**
 - **Real-time KPI Grid**: Total customers (`7,043`), historical actual churn rate (`26.54%` — `1,869` churned vs `5,174` retained), High-Risk (`1,506`), Critical-Risk (`1,399`), Average Monthly Charges (`$64.76`), and active Champion Model ROC-AUC (`0.8454`, F1 `0.635`, Recall `0.805`).
-- **Honest Time-Series Notice**: Notice the info banner explaining that *IBM Telco has no timestamp column*, so ChurnGuard **refuses to fabricate a fake trend chart**. When a company uploads a CSV with real dates (like our timestamped SaaS/E-commerce/Banking datasets), a genuine monthly actual-vs-predicted line chart renders automatically here!
+- **Honest Time-Series Notice**: Notice the info banner explaining that *IBM Telco has no timestamp column*, so ChurnGuard **refuses to fabricate a fake trend chart**. When a company uploads a CSV with real dates (like my timestamped SaaS/E-commerce/Banking datasets), a genuine monthly actual-vs-predicted line chart renders automatically here!
 - **Interactive Analytics Grid**: Actual Historical Churn Donut, Predicted Risk Distribution Bar Chart, Churn Rate by Contract Type (Actual vs. Predicted), Churn Rate by Tenure Band, Top Global Churn Drivers, Highest-Risk Customer Watchlist (clickable straight into SHAP profiles), and K-Means Segment Risk Preview.
 - **One-Click Executive Reports**: Export the active profile's complete summary as **CSV** or **JSON** directly from the top bar.
 
