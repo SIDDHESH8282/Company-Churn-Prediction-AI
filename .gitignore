@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+*.egg-info/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Database & Local State
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Generated Models & Processed Data (keep directories via .gitkeep if desired)
+artifacts/models/*.joblib
+artifacts/models/*.pkl
+artifacts/models/*.json
+data/processed/*.csv
+data/synthetic/*.csv
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+frontend/*.tsbuildinfo
+
